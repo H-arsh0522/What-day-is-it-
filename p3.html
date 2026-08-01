@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Story 3</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black; /* unified black background */
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column; /* divide into top and bottom halves */
+      align-items: center;
+    }
+
+    /* Upper half credits */
+    .upper-half {
+      height: 50%;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background: black;
+    }
+
+    .credits {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      text-align: center;
+      animation: scrollCredits 25s linear infinite;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    @keyframes scrollCredits {
+      from { bottom: -130%; }
+      to { bottom: 100%; }
+    }
+
+    /* Lower half image */
+    .lower-half {
+      height: 40%; /* leave space for back button */
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    .lower-half img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Back button styling (exactly like Page 1) */
+    .back-btn {
+      margin: 20px;
+      padding: 12px 24px;
+      background-color: #E50914; /* Netflix red */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      display: inline-block; /* ensures only button is red */
+    }
+
+    .back-btn:hover {
+      background-color: #b20710;
+    }
+  </style>
+</head>
+<body>
+  <!-- Upper half credits -->
+  <div class="upper-half">
+    <div class="credits">
+      <p>Romantic Story 3</p>
+      <p>Directed by Harsh</p>
+      <p>Produced by LoveFlix Studios</p>
+      <p>Starring: You & Your Special One</p>
+      <p>Music by: Heartbeats</p>
+      <p>Written by: Destiny</p>
+      <p>Special Thanks: Netflix Inspiration</p>
+      <p>© 2026 LoveFlix</p>
+    </div>
+  </div>
+
+  <!-- Lower half image -->
+  <div class="lower-half">
+    <img src="https://picsum.photos/1200/400?random=601" alt="Romantic Story Poster">
+  </div>
+
+  <!-- Back button identical to Page 1 -->
+  <a href="4.html" class="back-btn">← Back to Homepage</a>
+</body>
+</html>

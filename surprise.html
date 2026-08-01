@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      width: 100vw;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;   /* full width */
+      height: 100vh;  /* full height */
+      border: none;
+    }
+
+    .back-btn {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      padding: 12px 24px;
+      background-color: #E50914;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      z-index: 2; /* stays above video */
+    }
+
+    .back-btn:hover {
+      background-color: #b20710;
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace YOUR_VIDEO_LINK with your own embed link -->
+  <iframe src="candle.mp4"
+          title="Surprise Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+  </iframe>
+
+  <!-- Back button -->
+  <a href="homepage.html" class="back-btn">← Back to Homepage</a>
+<script>
+    // Redirect after video ends (set duration in ms)
+    // Example: 30 seconds = 30000 ms
+    setTimeout(() => {
+      window.location.href = "final.html";
+    }, 18000); // change 30000 to your video length in milliseconds
+  </script>
+</body>
+</html>

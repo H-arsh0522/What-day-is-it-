@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Story 1</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black; /* unified black background */
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top half image */
+    .top-half {
+      height: 40%; /* reduced height */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    .top-half img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Bottom half credits + back button */
+    .bottom-half {
+      height: 60%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* credits above, button below */
+      align-items: center;
+      background: black;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .credits-container {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .credits {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      text-align: center;
+      animation: scrollCredits 25s linear infinite;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    @keyframes scrollCredits {
+      from { bottom: -130%; }
+      to { bottom: 100%; }
+    }
+
+    /* Back button styling (same as Page 2) */
+    .back-btn {
+      margin: 20px;
+      padding: 12px 24px;
+      background-color: #E50914; /* Netflix red */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      background-color: #b20710;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top image -->
+  <div class="top-half">
+    <img src="https://picsum.photos/1200/400?random=401" alt="Romantic Story Poster">
+  </div>
+
+  <!-- Bottom credits + back button -->
+  <div class="bottom-half">
+    <div class="credits-container">
+      <div class="credits">
+        <p>Romantic Story 1</p>
+        <p>Directed by Harsh</p>
+        <p>Produced by LoveFlix Studios</p>
+        <p>Starring: You & Your Special One</p>
+        <p>Music by: Heartbeats</p>
+        <p>Written by: Destiny</p>
+        <p>Special Thanks: Netflix Inspiration</p>
+        <p>© 2026 LoveFlix</p>
+      </div>
+    </div>
+
+    <!-- Back button identical to Page 2 -->
+    <a href="4.html" class="back-btn">← Back to Homepage</a>
+  </div>
+</body>
+</html>

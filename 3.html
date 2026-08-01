@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Netflix Splash</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Netflix text logo */
+    .netflix-text {
+      font-family: Arial, sans-serif;
+      font-size: 120px;
+      font-weight: bold;
+      color: #E50914; /* Netflix red */
+      display: none; /* hidden until video ends */
+    }
+
+    /* Center everything */
+    #theme {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Video styling */
+    #splashVideo {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <!-- Netflix intro video -->
+  <video id="splashVideo" autoplay playsinline>
+    <!-- Replace with a direct mp4 link of the intro video -->
+    <source src="netflix.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Netflix text logo -->
+  <div id="theme">
+    <div class="netflix-text" id="netflixLogo">NETFLIX</div>
+  </div>
+
+  <script>
+    const video = document.getElementById("splashVideo");
+    video.onended = () => {
+      video.style.display = "none"; // hide video
+      document.getElementById("netflixLogo").style.display = "block"; // show text logo
+    };
+  </script>
+  <script>
+    // After 3 seconds, go to Netflix-style splash
+    setTimeout(() => {
+      window.location.href = "4.html";
+    }, 7000);
+  </script>
+</body>
+</html>

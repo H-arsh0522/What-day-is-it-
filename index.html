@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Password Page</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Pacifico', cursive;
+      display: flex;
+      height: 100vh;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    }
+    .left {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1517849845537-4d257902454a') no-repeat center center;
+      background-size: cover;
+    }
+    .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      color: #d6336c;
+      margin-bottom: 20px;
+      font-family: 'Segoe Script', cursive;
+    }
+    .output-box {
+      width: 250px;
+      height: 40px;
+      border: 2px solid #ff6f91;
+      border-radius: 20px;
+      padding: 5px 15px;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 30px;
+      background-color: #fff;
+      color: #333;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 90px);
+      gap: 20px;
+      justify-content: center;
+    }
+    button {
+      width: 90px;
+      height: 90px;
+      font-size: 24px;
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(255, 111, 145, 0.7);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Pacifico', cursive;
+      box-shadow: 0 4px 8px rgba(255, 111, 145, 0.5);
+    }
+    button:hover {
+      background-color: rgba(255, 60, 111, 0.9);
+      transform: scale(1.1);
+    }
+    .decorations span {
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .heart1 { top: 10%; left: 15%; }
+    .heart2 { top: 70%; left: 65%; }
+    .gift1 { top: 40%; left: 5%; }
+    .gift2 { top: 85%; left: 80%; }
+    .teddy1 { top: 25%; left: 75%; }
+    .teddy2 { top: 55%; left: 35%; }
+  </style>
+</head>
+<body>
+  <div class="left"></div>
+  <div class="right">
+    <h1>Enter the Romantic Code 💖</h1>
+    <div class="output-box" id="output"></div>
+    <div class="buttons">
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button style="grid-column: 2;" onclick="press('0')">0</button>
+    </div>
+    <div class="decorations">
+      <span class="heart1">❤️</span>
+      <span class="heart2">❤️</span>
+      <span class="gift1">🎁</span>
+      <span class="gift2">🎁</span>
+      <span class="teddy1">🧸</span>
+      <span class="teddy2">🧸</span>
+    </div>
+  </div>
+
+  <script>
+    let input = "";
+    const password = "140925";
+
+    function press(num) {
+      input += num;
+      document.getElementById("output").textContent = input;
+      if (input.length === password.length) {
+        if (input === password) {
+          window.location.href = "2.html"; // Redirect to new page
+        } else {
+          document.getElementById("output").textContent = "❌ Wrong code, try again!";
+          input = "";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

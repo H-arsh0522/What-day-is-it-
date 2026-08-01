@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Story 2</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black; /* unified black background */
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: row; /* divide into left and right halves */
+    }
+
+    /* Left half image */
+    .left-half {
+      width: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    .left-half img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Right half credits + back button */
+    .right-half {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* credits above, button below */
+      align-items: center;
+      background: black;
+      position: relative;
+    }
+
+    .credits-container {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .credits {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      text-align: center;
+      animation: scrollCredits 25s linear infinite;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    @keyframes scrollCredits {
+      from { bottom: -75%; }
+      to { bottom: 100%; }
+    }
+
+    /* Back button styling */
+    .back-btn {
+      margin: 20px;
+      padding: 12px 24px;
+      background-color: #E50914; /* Netflix red */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.1s ease;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      background-color: #b20710;
+    }
+  </style>
+</head>
+<body>
+  <!-- Left half image -->
+  <div class="left-half">
+    <img src="https://picsum.photos/600/800?random=501" alt="Romantic Story Poster">
+  </div>
+
+  <!-- Right half credits + back button -->
+  <div class="right-half">
+    <!-- Credits scroll above button -->
+    <div class="credits-container">
+      <div class="credits">
+        <p>Romantic Story 2</p>
+        <p>Directed by Harsh</p>
+        <p>Produced by LoveFlix Studios</p>
+        <p>Starring: You & Your Special One</p>
+        <p>Music by: Heartbeats</p>
+        <p>Written by: Destiny</p>
+        <p>Special Thanks: Netflix Inspiration</p>
+        <p>© 2026 LoveFlix</p>
+      </div>
+    </div>
+
+    <!-- Back button anchored at bottom -->
+    <a href="4.html" class="back-btn">← Back to Homepage</a>
+  </div>
+</body>
+</html>
